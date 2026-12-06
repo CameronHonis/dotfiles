@@ -1,7 +1,7 @@
 {
 	description = "my nixos config";
 	inputs = {
-		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 		nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 		nix-flatpak.url = "github:gmodena/nix-flatpak";
 		pia.url = "path:pia-local";
