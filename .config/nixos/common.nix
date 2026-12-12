@@ -188,6 +188,9 @@
 
   environment.variables.TERMINAL = "kitty";
 
+  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  fonts.fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font Mono" ];
+
   system.activationScripts.binbash = ''
     mkdir -m 0755 -p /bin
     ln -sfn ${pkgs.bash}/bin/bash /bin/bash
