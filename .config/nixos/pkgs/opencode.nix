@@ -22,10 +22,15 @@ let
   nodeModulesHash = "sha256-mdDpx06d+ua9sjCe5WP1Y+e2CiO0ucWsORkNVeZ/+3g=";
   node_modules = prev.callPackage "${src}/nix/node_modules.nix" { hash = nodeModulesHash; };
 in
-(prev.callPackage "${src}/nix/opencode.nix" { inherit node_modules; }).overrideAttrs (_: {
+(prev.callPackage "${src}/nix/opencode.nix" { inherit node_modules; }).overrideAttrs (old: {
   # upstream derives the version from packages/cli/package.json plus a "+<rev>"
   # suffix (e.g. "2.4.5+dirty"); report the plain release version instead.
   # The source is unchanged, only the reported version string differs.
   __intentionallyOverridingVersion = true;
   inherit version;
+  # OpenTUI's X11 clipboard fallback dlopens libxcb.so.1. Nix's loader cannot
+  # find it, so clipboard reads report "not supported" on GNOME Wayland.
+  postFixup = (old.postFixup or "") + ''
+    wrapProgram $out/bin/opencode --prefix LD_LIBRARY_PATH : ${prev.lib.makeLibraryPath [ prev.libxcb ]}
+  '';
 })

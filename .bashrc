@@ -171,4 +171,10 @@ alias gitdiff='git diff --no-index'
 
 alias nrs='sudo nixos-rebuild switch --flake /etc/nixos'
 
-alias opencode='[ -f .env ] && set -a && source .env && set +a; command opencode'
+unalias opencode 2>/dev/null
+opencode() {
+  (
+    [ -f .env ] && set -a && . ./.env && set +a
+    command opencode "$@"
+  )
+}
