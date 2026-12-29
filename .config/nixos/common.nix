@@ -40,7 +40,21 @@
     variant = "";
   };
 
-  services.printing.enable = true;
+  services.printing = {
+    enable = true;
+    drivers = [ pkgs.hplip ];
+  };
+
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  hardware.sane = {
+    enable = true;
+    extraBackends = [ pkgs.sane-airscan ];
+  };
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -187,6 +201,8 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   environment.variables.TERMINAL = "kitty";
+
+  environment.sessionVariables.PRINTER = "HP_Envy_6100_series_948A42";
 
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
   fonts.fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font Mono" ];
