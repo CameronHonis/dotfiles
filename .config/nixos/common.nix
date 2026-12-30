@@ -141,6 +141,7 @@
     opencode
     opensc
     openssh
+    opentofu
     os-prober
     postgresql
     pcsc-tools
